@@ -5,11 +5,19 @@ class User:
         email: str,
         password: str,   
         ip: str | None = None,
+        admin: bool=False,
     ):
         self._username = self._validate_username(username)
         self._email = self._validate_email(email)
         self._password = self._validate_password(password)
         self._ip = self._validate_ip(ip)
+        self._admin = self._validate_admin(admin)
+    
+    @staticmethod
+    def _validate_admin(value: bool) -> bool:
+        if not isinstance(value, bool):
+            raise TypeError("Masukkan True atau False, tidak bisa yang lain")
+        return value
     
     @staticmethod
     def _validate_username(value: str) -> str:
@@ -85,6 +93,10 @@ class User:
     def ip(self) -> str | None:
         return self._ip
     
+    @property
+    def admin(self) -> bool:
+        return self._admin
+    
     @username.setter
     def username(self, new_value: str):
         self._username = self._validate_username(new_value)
@@ -100,6 +112,10 @@ class User:
     @ip.setter
     def ip(self, new_value: str):
         self._ip = self._validate_ip(new_value)
+    
+    @admin.setter
+    def admin(self, new_value: bool):
+        self._admin = self._validate_admin(new_value)
         
     def to_dict(self):
         return {
@@ -117,7 +133,7 @@ class User:
         return cls(
             username = data["username"],
             email = data["email"],
-
+            password=data["password"],
             ip = data.get("ip")
         )
     
