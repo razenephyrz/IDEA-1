@@ -105,6 +105,12 @@ class Authentication:
         account = Authentication.login_email(users)
         if not account:
             print("Maaf email tidak terdaftar")
+            check = input("Apakah anda ingin mendaftar? (y/n): ")
+            if check == 'y':
+                Authentication.register(users)
+                print("Terima kasih telah bergabung, silahkan login kembali")
+            else:
+                return False
             while True:
                 account = Authentication.login_email(users)
                 if account:
@@ -118,4 +124,4 @@ class Authentication:
                 if password:
                     break
         else:
-            print(f"Haloooo {account.username}")
+            return account

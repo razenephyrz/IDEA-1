@@ -8,14 +8,16 @@ class Book:
             year: int | None = None,
             pages: int | None = None
         ):
-        if year is not None and year <= 0:
-            raise ValueError("Tahun tidak boleh negatif, kamu bukan Paleojavanicus dawg")
-        if pages is not None and pages <= 0:
-            raise ValueError("Buku pasti punya 1 halaman, you're not Dragon Warrior bro")
+        # if year is not None and year < 0:
+        #     raise ValueError("Tahun tidak boleh negatif, kamu bukan Paleojavanicus dawg")
+        # elif year == 0:
+        #     return None
+        # if pages is not None and pages <= 0:
+        #     raise ValueError("Buku pasti punya 1 halaman, you're not Dragon Warrior bro")
         self._title = self._validate_value(title)
         self._author = self._validate_value(author)
-        self._year = year
-        self._pages = pages
+        self._year = self._validate_number(year)
+        self._pages = self._validate_number(pages)
     
     
     @property 
@@ -81,6 +83,17 @@ class Book:
             raise ValueError("Input tidak boleh kosong")
         return value
         
+    @staticmethod
+    def _validate_number(value: int):
+        if not isinstance(value, int):
+            raise TypeError("Masukkan angka yang valid")
+        
+        if value is not None and value < 0:
+            raise ValueError("Masukkan angka positif, kamu bukan T-Rex dawg")
+        elif value == 0:
+            return None
+        else:
+            return value
     
     @classmethod    
     def from_dict(cls, data):
