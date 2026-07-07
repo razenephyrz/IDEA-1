@@ -12,6 +12,12 @@ class User:
         self._password = self._validate_password(password)
         self._ip = self._validate_ip(ip)
         self._admin = self._validate_admin(admin)
+        self._admin_code = 413429
+    
+    @staticmethod
+    def admin_code(self) -> int:
+        return self._admin_code
+        
     
     @staticmethod
     def _validate_admin(value: bool) -> bool:
