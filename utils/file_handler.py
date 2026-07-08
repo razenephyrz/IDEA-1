@@ -27,7 +27,7 @@ class FileHandler:
                 for item in data:
                     users.append(User.from_dict(item)) 
         except FileNotFoundError:
-            pass
+            print("Fie tidak ditemukan")
         return users
     
     @staticmethod

@@ -1,6 +1,6 @@
 from models.book import Book
 from utils.file_handler import FileHandler
-from auth import Authentication
+from services.auth import Authentication
 
 class Library:
     
@@ -36,6 +36,7 @@ class Library:
                 return item.content
         return []
     
+    @staticmethod
     def add_library():
         data = Library.get_books()
         user = Authentication.login()

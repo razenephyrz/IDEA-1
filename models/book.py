@@ -84,17 +84,15 @@ class Book:
         return value
         
     @staticmethod
-    def _validate_number(value: int):
+    def _validate_number(value: int | None):
+        if value is None:
+            return None
         if not isinstance(value, int):
             raise TypeError("Masukkan angka yang valid")
+        if value < 0:
+            raise ValueError("Mohon masukkan angka positif")
+        return value if value != 0 else None
         
-        if value is not None and value < 0:
-            raise ValueError("Masukkan angka positif, kamu bukan T-Rex dawg")
-        elif value == 0:
-            return None
-        else:
-            return value
-    
     @classmethod    
     def from_dict(cls, data):
         required = {"title", "author"}
