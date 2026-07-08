@@ -1,6 +1,3 @@
-class VariableReassigmentError(Exception):
-    pass
-
 class Book:
     def __init__(
             self, title: str,
@@ -8,12 +5,6 @@ class Book:
             year: int | None = None,
             pages: int | None = None
         ):
-        # if year is not None and year < 0:
-        #     raise ValueError("Tahun tidak boleh negatif, kamu bukan Paleojavanicus dawg")
-        # elif year == 0:
-        #     return None
-        # if pages is not None and pages <= 0:
-        #     raise ValueError("Buku pasti punya 1 halaman, you're not Dragon Warrior bro")
         self._title = self._validate_value(title)
         self._author = self._validate_value(author)
         self._year = self._validate_number(year)
@@ -58,7 +49,7 @@ class Book:
         if value is not None and self._pages == value:
             return
         elif value is not None and value <= 0:
-            raise ValueError("Tahun tidak boleh negatif, kamu bukan orang Babilonia")
+            raise ValueError("Halaman tidak boleh negatif, kamu bukan Dragon Warrior")
         else:
             self._pages = value
         

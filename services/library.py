@@ -1,12 +1,13 @@
 from models.book import Book
 from utils.file_handler import FileHandler
 from services.auth import Authentication
+import config
 
 class Library:
     
     @staticmethod
     def get_books() -> list[Book]:
-        return FileHandler.load_book("books.json")
+        return FileHandler.load_book(config.BOOKS_FILE)
     
     @staticmethod
     def add_book() -> list[Book]:

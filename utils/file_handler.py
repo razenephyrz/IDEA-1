@@ -23,18 +23,17 @@ class FileHandler:
         try: 
             with open(filename, "r") as file:
                 data = json.load(file)
-                
                 for item in data:
                     users.append(User.from_dict(item)) 
-        except FileNotFoundError:
-            print("Fie tidak ditemukan")
+        except (FileNotFoundError, json.JSONDecodeError):
+            data = []
         return users
     
     @staticmethod
     def save(filename: str, objects: list):
         data = []
-        for object in objects:
-            value = object.to_dict()
+        for item in objects:
+            value = item.to_dict()
             data.append(value)
         try:
             with open(filename, "w") as file:
