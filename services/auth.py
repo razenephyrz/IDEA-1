@@ -1,5 +1,6 @@
 from models.user import User
 from utils.file_handler import FileHandler
+from werkzeug.security import check_password_hash
 
 class Authentication:
     
@@ -93,10 +94,7 @@ class Authentication:
     @staticmethod
     def login_password(value: User):
         password = input("Masukkan password: ")
-        if value.password == password:
-            return True
-        else:
-            return False
+        return check_password_hash(value.password, password)
     
     
     @staticmethod

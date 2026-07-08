@@ -116,7 +116,7 @@ class User:
 
     @password.setter
     def password(self, new_value: str):
-        self._password = self._validate_password(new_value)
+        self._password = generate_password_hash(self._validate_password(new_value))
 
     @ip.setter
     def ip(self, new_value: str):
